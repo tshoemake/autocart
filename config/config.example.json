@@ -1,0 +1,46 @@
+{
+  "mode": "test",
+  "store": {
+    "baseUrl": "https://example-store.com",
+    "productsEndpoint": "/products.json",
+    "cartAddEndpoint": "/cart/add.js",
+    "cartEndpoint": "/cart.js"
+  },
+  "monitor": {
+    "pollingIntervalMs": 3000,
+    "maxRetries": 3,
+    "retryDelayMs": 1000,
+    "timeout": 10000
+  },
+  "targets": [
+    {
+      "keywords": ["hoodie", "sweater"],
+      "colorPriority": ["Black", "Navy", "Grey"],
+      "sizePriority": ["M", "S", "L"],
+      "quantity": 1,
+      "enabled": true,
+      "addOnce": true
+    }
+  ],
+  "sizePriority": ["M", "S", "L"],
+  "session": {
+    "cookieFile": "./data/cookies.json",
+    "persistSession": true
+  },
+  "logging": {
+    "level": "info",
+    "file": "./logs/autocart.log"
+  },
+  "notifications": {
+    "desktop": true,
+    "sound": true,
+    "email": {
+      "enabled": true,
+      "provider": "resend",
+      "resendApiKey": "re_your_api_key_here",
+      "from": "AutoCart <noreply@yourdomain.com>",
+      "testUsers": ["your-test-email@example.com"],
+      "prodUsers": ["your-email@example.com", "friend@example.com"]
+    }
+  }
+}
